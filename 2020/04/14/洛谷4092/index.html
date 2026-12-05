@@ -11,7 +11,7 @@
 <meta name="keywords" content="数据结构,线段树,树">
 <meta property="og:type" content="article">
 <meta property="og:title" content="洛谷4092 [HEOI2016&#x2F;TJOI2016]树">
-<meta property="og:url" content="http://www.zcysky.com/2020/04/14/洛谷4092/index.html">
+<meta property="og:url" content="https://www.zcysky.com/2020/04/14/洛谷4092/index.html">
 <meta property="og:site_name" content="little_sun&#39;s blog">
 <meta property="og:description" content="题目大意给定一颗有根树，根为 $1$ ，有以下两种操作：  标记操作：对某个结点打上标记。（在最开始，只有结点 $1$ 有标记，其他结点均无标记，而且对于某个结点，可以打多次标记。）  询问操作：询问某个结点最近的一个打了标记的祖先。（这个结点本身也算自己的祖先）   $1 \leq n, q \leq 10^5 $">
 <meta property="og:locale" content="zh-CN">
@@ -41,10 +41,6 @@
 
     
     
-    
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@1.6.8/dist/css/lightgallery.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/justifiedGallery@3.7.0/dist/css/justifiedGallery.min.css">
-    
 
     
     
@@ -54,6 +50,7 @@
 
     
     
+
     
     
 
@@ -71,7 +68,7 @@
     
     
 <link rel="stylesheet" href="/css/progressbar.css">
-<script src="https://cdn.jsdelivr.net/npm/pace-js@1.0.2/pace.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script>
 
     
 
@@ -157,7 +154,12 @@
             </div>
         </div>
         
-        <div class="content">
+        
+        <div class="content" data-pagefind-body="">
+            <span data-pagefind-meta="title" hidden>洛谷4092 [HEOI2016/TJOI2016]树</span>
+            
+            <span hidden data-pagefind-weight="2">Solution 数据结构 线段树 树</span>
+            
             <h3 id="题目大意"><a href="#题目大意" class="headerlink" title="题目大意"></a>题目大意</h3><p>给定一颗有根树，根为 $1$ ，有以下两种操作：</p>
 <ol>
 <li><p>标记操作：对某个结点打上标记。（在最开始，只有结点 $1$ 有标记，其他结点均无标记，而且对于某个结点，可以打多次标记。）</p>
@@ -182,6 +184,7 @@
 <h3 id="代码"><a href="#代码" class="headerlink" title="代码"></a>代码</h3><figure class="highlight cpp hljs"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br></pre></td><td class="code"><pre><span class="line"><span class="hljs-meta">#<span class="hljs-meta-keyword">include</span> <span class="hljs-meta-string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="hljs-meta">#<span class="hljs-meta-keyword">define</span> R register</span></span><br><span class="line"><span class="hljs-meta">#<span class="hljs-meta-keyword">define</span> ll long long</span></span><br><span class="line"><span class="hljs-meta">#<span class="hljs-meta-keyword">define</span> sum(a, b, mod) (((a) + (b)) % mod)</span></span><br><span class="line"></span><br><span class="line"><span class="hljs-keyword">const</span> <span class="hljs-keyword">int</span> MaxN = <span class="hljs-number">2e5</span> + <span class="hljs-number">10</span>;</span><br><span class="line"></span><br><span class="line"><span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">edge</span></span></span><br><span class="line"><span class="hljs-class">&#123;</span></span><br><span class="line">    <span class="hljs-keyword">int</span> next, to;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">node</span></span></span><br><span class="line"><span class="hljs-class">&#123;</span></span><br><span class="line">    <span class="hljs-keyword">int</span> l, r;</span><br><span class="line">    <span class="hljs-keyword">int</span> min, sec, tag;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line">edge e[MaxN &lt;&lt; <span class="hljs-number">1</span>];</span><br><span class="line"><span class="hljs-keyword">int</span> n, m, cnt, dfscnt;</span><br><span class="line"><span class="hljs-keyword">int</span> head[MaxN], fa[MaxN], dep[MaxN], dfn[MaxN], pre[MaxN], size[MaxN];</span><br><span class="line"></span><br><span class="line"><span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">SegmentTree</span></span></span><br><span class="line"><span class="hljs-class">&#123;</span></span><br><span class="line">    node t[MaxN &lt;&lt; <span class="hljs-number">2</span>];</span><br><span class="line">    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">pushup</span><span class="hljs-params">(<span class="hljs-keyword">int</span> id)</span></span></span><br><span class="line"><span class="hljs-function">    </span>&#123;</span><br><span class="line">        <span class="hljs-keyword">int</span> lc = id &lt;&lt; <span class="hljs-number">1</span>, rc = id &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>;</span><br><span class="line">        <span class="hljs-keyword">if</span>(t[lc].min == t[rc].min)</span><br><span class="line">        &#123;</span><br><span class="line">            t[id].min = t[lc].min;</span><br><span class="line">            t[id].sec = <span class="hljs-built_in">std</span>::min(t[lc].sec, t[rc].sec);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(t[lc].min &lt; t[rc].min)</span><br><span class="line">        &#123;</span><br><span class="line">            t[id].min = t[lc].min;</span><br><span class="line">            t[id].sec = <span class="hljs-built_in">std</span>::min(t[lc].sec, t[rc].min);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="hljs-keyword">else</span> </span><br><span class="line">        &#123;</span><br><span class="line">            t[id].min = t[rc].min;</span><br><span class="line">            t[id].sec = <span class="hljs-built_in">std</span>::min(t[lc].min, t[rc].sec);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-keyword">int</span> id, <span class="hljs-keyword">int</span> l, <span class="hljs-keyword">int</span> r)</span></span></span><br><span class="line"><span class="hljs-function">    </span>&#123;</span><br><span class="line">        t[id].l = l, t[id].r = r, t[id].tag = <span class="hljs-number">-1</span>;</span><br><span class="line">        <span class="hljs-keyword">if</span>(l == r) <span class="hljs-keyword">return</span> (<span class="hljs-keyword">void</span>) (t[id].min = <span class="hljs-number">1</span>, t[id].sec = <span class="hljs-number">0x3f3f3f3f</span>);</span><br><span class="line">        <span class="hljs-keyword">int</span> mid = (l + r) &gt;&gt; <span class="hljs-number">1</span>;</span><br><span class="line">        build(id &lt;&lt; <span class="hljs-number">1</span>, l, mid), build(id &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>, mid + <span class="hljs-number">1</span>, r);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">pushtag</span><span class="hljs-params">(<span class="hljs-keyword">int</span> id, <span class="hljs-keyword">int</span> val)</span></span></span><br><span class="line"><span class="hljs-function">    </span>&#123;</span><br><span class="line">        <span class="hljs-keyword">if</span>(t[id].min &gt;= val) <span class="hljs-keyword">return</span>;</span><br><span class="line">        t[id].min = t[id].tag = val;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">pushdown</span><span class="hljs-params">(<span class="hljs-keyword">int</span> id)</span></span></span><br><span class="line"><span class="hljs-function">    </span>&#123;</span><br><span class="line">        <span class="hljs-keyword">if</span>(t[id].tag == <span class="hljs-number">-1</span>) <span class="hljs-keyword">return</span>;</span><br><span class="line">        pushtag(id &lt;&lt; <span class="hljs-number">1</span>, t[id].tag), pushtag(id &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>, t[id].tag);</span><br><span class="line">        t[id].tag = <span class="hljs-number">-1</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">setval</span><span class="hljs-params">(<span class="hljs-keyword">int</span> id, <span class="hljs-keyword">int</span> l, <span class="hljs-keyword">int</span> r, <span class="hljs-keyword">int</span> val)</span></span></span><br><span class="line"><span class="hljs-function">    </span>&#123;</span><br><span class="line">        <span class="hljs-keyword">if</span>(t[id].min &gt;= val) <span class="hljs-keyword">return</span>;</span><br><span class="line">        <span class="hljs-keyword">if</span>(t[id].l &gt; r || l &gt; t[id].r) <span class="hljs-keyword">return</span>;</span><br><span class="line">        <span class="hljs-keyword">if</span>(l &lt;= t[id].l &amp;&amp; t[id].r &lt;= r &amp;&amp; t[id].sec &gt; val)</span><br><span class="line">            <span class="hljs-keyword">return</span> pushtag(id, val);</span><br><span class="line">        pushdown(id), setval(id &lt;&lt; <span class="hljs-number">1</span>, l, r, val);</span><br><span class="line">        setval(id &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>, l, r, val), pushup(id);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-keyword">int</span> id, <span class="hljs-keyword">int</span> pos)</span></span></span><br><span class="line"><span class="hljs-function">    </span>&#123;</span><br><span class="line">        <span class="hljs-keyword">if</span>(t[id].l &gt; pos || t[id].r &lt; pos) </span><br><span class="line">            <span class="hljs-keyword">return</span> <span class="hljs-number">0x3f3f3f3f</span>;</span><br><span class="line">        <span class="hljs-keyword">if</span>(t[id].l == t[id].r) <span class="hljs-keyword">return</span> t[id].min;</span><br><span class="line">        pushdown(id);</span><br><span class="line">        <span class="hljs-keyword">return</span> <span class="hljs-built_in">std</span>::min(query(id &lt;&lt; <span class="hljs-number">1</span>, pos), query(id &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>, pos));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;T;</span><br><span class="line"></span><br><span class="line"><span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">add_edge</span><span class="hljs-params">(<span class="hljs-keyword">int</span> u, <span class="hljs-keyword">int</span> v)</span></span></span><br><span class="line"><span class="hljs-function"></span>&#123;</span><br><span class="line">    ++cnt;</span><br><span class="line">    e[cnt].to = v;</span><br><span class="line">    e[cnt].next = head[u];</span><br><span class="line">    head[u] = cnt;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-keyword">int</span> u, <span class="hljs-keyword">int</span> fa)</span></span></span><br><span class="line"><span class="hljs-function"></span>&#123;</span><br><span class="line">    dep[u] = dep[fa] + <span class="hljs-number">1</span>, ::fa[u] = fa;</span><br><span class="line">    dfn[u] = ++dfscnt, pre[dfscnt] = u, size[u] = <span class="hljs-number">1</span>;</span><br><span class="line">    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">int</span> i = head[u]; i; i = e[i].next)</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="hljs-keyword">int</span> v = e[i].to;</span><br><span class="line">        <span class="hljs-keyword">if</span>(v == fa) <span class="hljs-keyword">continue</span>;</span><br><span class="line">        dfs(v, u), size[u] += size[v];</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="hljs-function"><span class="hljs-keyword">char</span> <span class="hljs-title">get</span><span class="hljs-params">()</span></span></span><br><span class="line"><span class="hljs-function"></span>&#123;</span><br><span class="line">    <span class="hljs-keyword">char</span> ch = getchar();</span><br><span class="line">    <span class="hljs-keyword">while</span>(!<span class="hljs-built_in">isalpha</span>(ch)) </span><br><span class="line">        ch = getchar();</span><br><span class="line">    <span class="hljs-keyword">return</span> ch;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="hljs-function"><span class="hljs-keyword">inline</span> <span class="hljs-keyword">int</span> <span class="hljs-title">read</span><span class="hljs-params">()</span></span></span><br><span class="line"><span class="hljs-function"></span>&#123;</span><br><span class="line">    <span class="hljs-keyword">int</span> x = <span class="hljs-number">0</span>;</span><br><span class="line">    <span class="hljs-keyword">char</span> ch = getchar();</span><br><span class="line">    <span class="hljs-keyword">while</span>(ch &gt; <span class="hljs-string">'9'</span> || ch &lt; <span class="hljs-string">'0'</span>)</span><br><span class="line">        ch = getchar();</span><br><span class="line">    <span class="hljs-keyword">while</span>(ch &lt;= <span class="hljs-string">'9'</span> &amp;&amp; ch &gt;= <span class="hljs-string">'0'</span>) </span><br><span class="line">        x = (x &lt;&lt; <span class="hljs-number">1</span>) + (x &lt;&lt; <span class="hljs-number">3</span>) + (ch ^ <span class="hljs-number">48</span>), ch = getchar();</span><br><span class="line">    <span class="hljs-keyword">return</span> x;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span></span><br><span class="line"><span class="hljs-function"></span>&#123;   </span><br><span class="line">    n = read(), m = read();</span><br><span class="line">    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++)</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="hljs-keyword">int</span> u = read(), v = read();</span><br><span class="line">        add_edge(u, v), add_edge(v, u);</span><br><span class="line">    &#125;</span><br><span class="line">    dfs(<span class="hljs-number">1</span>, <span class="hljs-number">0</span>), T.build(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, n);</span><br><span class="line">    <span class="hljs-keyword">while</span>(m--)</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="hljs-keyword">char</span> op = get();</span><br><span class="line">        <span class="hljs-keyword">int</span> u = read();</span><br><span class="line">        <span class="hljs-keyword">if</span>(op == <span class="hljs-string">'Q'</span>)</span><br><span class="line">            <span class="hljs-built_in">printf</span>(<span class="hljs-string">"%d\n"</span>, pre[T.query(<span class="hljs-number">1</span>, dfn[u])]);</span><br><span class="line">        <span class="hljs-keyword">else</span> T.setval(<span class="hljs-number">1</span>, dfn[u], dfn[u] + size[u] - <span class="hljs-number">1</span>, dfn[u]);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
         </div>
+        
         
         <div class="level is-size-7 is-uppercase my-post-tags">
             <div class="level-start">
@@ -225,19 +228,11 @@
     <div class="card-content">
         <!-- <h3 class="title is-5 has-text-weight-normal">评论</h3> -->
         
-<div id="valine-thread"></div>
-<script src="//cdn1.lncld.net/static/js/3.0.4/av-min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/xaoxuu/volantis@1/js/volantis.min.js"></script>
-<script>
-    new Valine({
-        el: '#valine-thread' ,
-        notify: true,
-        verify: true,
-        app_id: 'a3s1QVgWfNVMxcHITq0cHWf1-gzGzoHsz',
-        app_key: 'VX1mp6MKCsSid6Nb7Kua5fis',
-        placeholder: 'qwq'
-    });
+
+
+<script src="https://giscus.app/client.js" data-repo="zcy05331/zcy05331.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnkxNjk3NDUxMDM=" data-category="Announcements" data-category-id="DIC_kwDOCh4az84DMtOj" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="zh-CN" data-loading="lazy" crossorigin="anonymous" async>
 </script>
+
 
     </div>
 </div>
@@ -256,7 +251,7 @@
         <nav class="level">
             <div class="level-item has-text-centered">
                 <div>
-                    <img class="image is-128x128 has-mb-6" src="/images/avatar-20260906-074131.png" alt="little_sun">
+                    <img class="image is-128x128 has-mb-6" src="/images/avatar-20260906-256.webp" alt="little_sun">
                     
                     <p class="is-size-4 is-block">
                         little_sun
@@ -305,7 +300,7 @@
             </div>
         </nav>
         <div class="level">
-            <a class="level-item button is-link is-rounded" href="http://github.com/zcy05331">
+            <a class="level-item button is-link is-rounded" href="https://github.com/zcy05331">
                 关注我
             </a>
         </div>
@@ -313,7 +308,7 @@
         
         <div class="level is-mobile">
             
-            <a class="level-item button is-white is-marginless" target="_blank" title="Github" href="http://github.com/zcy05331">
+            <a class="level-item button is-white is-marginless" target="_blank" title="Github" href="https://github.com/zcy05331">
                 
                 <i class="fab fa-github"></i>
                 
@@ -331,7 +326,7 @@
                 
             </a>
             
-            <a class="level-item button is-white is-marginless" target="_blank" title="QQ" href="http://wpa.qq.com/msgrd?v=3&amp;uin=2939533969">
+            <a class="level-item button is-white is-marginless" target="_blank" title="QQ" href="https://wpa.qq.com/msgrd?v=3&amp;uin=2939533969">
                 
                 <i class="fab fa-qq"></i>
                 
@@ -481,19 +476,19 @@ function myHideElement(name) {
                     <i class="fa fa-heart"></i>
                     little_sun
                 </p>
-                <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+                
                 <p class="is-size-7">
                     <span>
                         <span>92.9k</span> Words
                     </span>
-                    <span id="busuanzi_container_site_pv" style="display:none">
+                    
+                    <span title="busuanzi 历史累计 + Cloudflare Web Analytics（同步至 2026-12-05）">
                     <span class="division">|</span>
-                    <span id="busuanzi_value_site_pv"></span> Views
-                    </span>
-                    <span id="busuanzi_container_site_uv" style="display:none">
+                    <span>39,063</span> Views
                     <span class="division">|</span>
-                    <span id="busuanzi_value_site_uv"></span> Visitors
+                    <span>32,031</span> Visitors
                     </span>
+                    
                 </p>
                 <p class="is-size-7">
                     Powered by little_sun
@@ -505,9 +500,11 @@ function myHideElement(name) {
         </div>
     </div>
 </footer>
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/min/moment-with-locales.min.js"></script>
-<script>moment.locale("zh-CN");</script>
+    
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/moment@2.30.1/min/moment.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/moment@2.30.1/locale/zh-cn.js" defer></script>
+<script>window.MOMENT_LOCALE = "zh-cn";</script>
 
 
     
@@ -518,11 +515,17 @@ function myHideElement(name) {
 
     
     
-    
-    <script src="https://cdn.jsdelivr.net/npm/lightgallery@1.6.8/dist/js/lightgallery.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/justifiedGallery@3.7.0/dist/js/jquery.justifiedGallery.min.js" defer></script>
-    <script src="/js/gallery.js" defer></script>
-    
+
+<script>
+    window.GALLERY_ASSETS = {
+        css: ['https://cdn.jsdelivr.net/npm/lightgallery@1.6.8/dist/css/lightgallery.min.css',
+              'https://cdn.jsdelivr.net/npm/justifiedGallery@3.7.0/dist/css/justifiedGallery.min.css'],
+        js: ['https://cdn.jsdelivr.net/npm/lightgallery@1.6.8/dist/js/lightgallery.min.js',
+             'https://cdn.jsdelivr.net/npm/justifiedGallery@3.7.0/dist/js/jquery.justifiedGallery.min.js']
+    };
+</script>
+<script src="/js/gallery.js" defer></script>
+
 
     
     
@@ -547,25 +550,35 @@ function myHideElement(name) {
 
     
     
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-    tex2jax: {
-        inlineMath: [ ['$','$'], ["\\(","\\)"]  ],
-        processEscapes: true,
-        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+    },
+    options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        renderActions: {
+            // kramed emits <script type="math/tex"> (the MathJax 2 format);
+            // hand those to MathJax 3 as documented in its v2 upgrade guide.
+            findScript: [10, function (doc) {
+                document.querySelectorAll('script[type^="math/tex"]').forEach(function (node) {
+                    var display = !!node.type.match(/; *mode=display/);
+                    var math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display);
+                    var text = document.createTextNode('');
+                    node.parentNode.replaceChild(text, node);
+                    math.start = { node: text, delim: '', n: 0 };
+                    math.end = { node: text, delim: '', n: 0 };
+                    doc.math.push(math);
+                });
+            }, '']
+        }
     }
-});
-
-MathJax.Hub.Queue(function() {
-    var all = MathJax.Hub.getAllJax(), i;
-    for(i=0; i < all.length; i += 1) {
-        all[i].SourceElement().parentNode.className += ' has-jax';
-    }
-});
-
+};
 </script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 
-<script async src="//cdn.bootcss.com/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 
     
     
@@ -591,8 +604,9 @@ MathJax.Hub.Queue(function() {
 
 <script src="/js/main.js" defer></script>
 
+
     
-    <div class="searchbox ins-search">
+    <div class="searchbox ins-search pagefind-search">
     <div class="searchbox-container ins-search-container">
         <div class="searchbox-input-wrapper">
             <input type="text" class="searchbox-input ins-search-input" placeholder="想要查找什么...">
@@ -604,23 +618,20 @@ MathJax.Hub.Queue(function() {
     </div>
 </div>
 <script>
-    (function (window) {
-        var INSIGHT_CONFIG = {
-            TRANSLATION: {
-                POSTS: '文章',
-                PAGES: '页面',
-                CATEGORIES: '分类',
-                TAGS: '标签',
-                UNTITLED: '(无标题)',
-            },
-            CONTENT_URL: '/content.json',
-        };
-        window.INSIGHT_CONFIG = INSIGHT_CONFIG;
-    })(window);
+    window.PAGEFIND_CONFIG = {
+        BUNDLE_URL: '/pagefind/pagefind.js',
+        TRANSLATION: {
+            POSTS: '文章',
+            UNTITLED: '(无标题)',
+            EMPTY: '没有找到相关内容',
+            ERROR: '搜索暂时不可用'
+        }
+    };
 </script>
-<script src="/js/insight.js" defer></script>
+<script src="/js/pagefind-search.js" defer></script>
 <link rel="stylesheet" href="/css/search.css">
 <link rel="stylesheet" href="/css/insight.css">
+
     
 </body>
 </html>

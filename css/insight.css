@@ -55,3 +55,8 @@
 .ins-section .ins-search-item:hover .ins-slug, .ins-section .ins-search-item.active .ins-slug, .ins-section .ins-search-item:hover .ins-search-preview, .ins-section .ins-search-item.active .ins-search-preview {
     color: #fff;
 }
+.ins-section .ins-search-item .ins-search-preview mark {
+    color: inherit;
+    background: none;
+    font-weight: 600;
+}

@@ -10,7 +10,7 @@
     <meta name="description" content="little_sun 的学习笔记与日常记录。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="little_sun&#39;s blog">
-<meta property="og:url" content="http://www.zcysky.com/tags/网络流24题/index.html">
+<meta property="og:url" content="https://www.zcysky.com/tags/网络流24题/index.html">
 <meta property="og:site_name" content="little_sun&#39;s blog">
 <meta property="og:description" content="little_sun 的学习笔记与日常记录。">
 <meta property="og:locale" content="zh-CN">
@@ -39,10 +39,6 @@
 
     
     
-    
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@1.6.8/dist/css/lightgallery.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/justifiedGallery@3.7.0/dist/css/justifiedGallery.min.css">
-    
 
     
     
@@ -52,6 +48,7 @@
 
     
     
+
     
     
 
@@ -69,7 +66,7 @@
     
     
 <link rel="stylesheet" href="/css/progressbar.css">
-<script src="https://cdn.jsdelivr.net/npm/pace-js@1.0.2/pace.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script>
 
     
 
@@ -166,12 +163,14 @@
             </div>
         </div>
         
+        
         <div class="content">
             <p>建模：</p>
 <p>1.从$s$向人$1-n$连边，容量为$1$,费用为$0$</p>
 <p>2.从工作$1-n$向$t$连边，容量为$1$,费用为$0$</p>
 <p>3.从人$1-n$向工作$1-n$连边，容量为$1$，费用为$c_{i,j}$</p>
         </div>
+        
         
         
         <div class="level is-mobile">
@@ -224,11 +223,13 @@
             </div>
         </div>
         
+        
         <div class="content">
             <p>枚举答案，对于$(i,j)(i&lt;j)$,若$i&lt;j$且$i+j$是完全平方数，则从$i$向$j$连一条边</p>
 <p>然后跑最小路径覆盖(可以参照<a href="https://loj.ac/problem/6002" target="_blank" rel="noopener">LOJ 6002</a>)</p>
 <p>方案输出也类似上一题</p>
         </div>
+        
         
         
         <div class="level is-mobile">
@@ -281,11 +282,13 @@
             </div>
         </div>
         
+        
         <div class="content">
             <p>1.建立两个集合$x$和$y$</p>
 <p>2.如果有一条边$<u,v>$,则从$x$集合中的$u$点连向$y$集合的$v$点，容量为$inf$</u,v></p>
 <p>3.从$s$向$x$中每一个点连边，从$y$中每一个点向$t$连边，容量为$1$</p>
         </div>
+        
         
         
         <div class="level is-mobile">
@@ -338,6 +341,7 @@
             </div>
         </div>
         
+        
         <div class="content">
             <p>和LOJ #6004圆桌聚餐很像</p>
 <p>建模：</p>
@@ -348,6 +352,7 @@
 <p>方案：</p>
 <p>对于每种类型，它连出的所有满流量边即为该类型所对应的试题</p>
         </div>
+        
         
         
         <div class="level is-mobile">
@@ -400,6 +405,7 @@
             </div>
         </div>
         
+        
         <div class="content">
             <p>建模：</p>
 <p>1.从源点向每个单位$x_i$连边，容量是该单位的人数</p>
@@ -409,6 +415,7 @@
 <p>方案：</p>
 <p>对于每个单位$x_i$，该单位向$y$集合连出的所有满流量边即为该单位人员的安排情况（证明显然</p>
         </div>
+        
         
         
         <div class="level is-mobile">
@@ -461,12 +468,14 @@
             </div>
         </div>
         
+        
         <div class="content">
             <p>很简单的网络流</p>
 <p>对于每个正飞行员，从源点向它连一条容量为$1$的边</p>
 <p>对于每个副飞行员，从它向汇点连一条容量为$1$的边</p>
 <p>对于每一对可以配对的正/副飞行员，从正飞行员向副飞行员连一条容量为$1$的边</p>
         </div>
+        
         
         
         <div class="level is-mobile">
@@ -500,7 +509,7 @@
         <nav class="level">
             <div class="level-item has-text-centered">
                 <div>
-                    <img class="image is-128x128 has-mb-6" src="/images/avatar-20260906-074131.png" alt="little_sun">
+                    <img class="image is-128x128 has-mb-6" src="/images/avatar-20260906-256.webp" alt="little_sun">
                     
                     <p class="is-size-4 is-block">
                         little_sun
@@ -549,7 +558,7 @@
             </div>
         </nav>
         <div class="level">
-            <a class="level-item button is-link is-rounded" href="http://github.com/zcy05331">
+            <a class="level-item button is-link is-rounded" href="https://github.com/zcy05331">
                 关注我
             </a>
         </div>
@@ -557,7 +566,7 @@
         
         <div class="level is-mobile">
             
-            <a class="level-item button is-white is-marginless" target="_blank" title="Github" href="http://github.com/zcy05331">
+            <a class="level-item button is-white is-marginless" target="_blank" title="Github" href="https://github.com/zcy05331">
                 
                 <i class="fab fa-github"></i>
                 
@@ -575,7 +584,7 @@
                 
             </a>
             
-            <a class="level-item button is-white is-marginless" target="_blank" title="QQ" href="http://wpa.qq.com/msgrd?v=3&amp;uin=2939533969">
+            <a class="level-item button is-white is-marginless" target="_blank" title="QQ" href="https://wpa.qq.com/msgrd?v=3&amp;uin=2939533969">
                 
                 <i class="fab fa-qq"></i>
                 
@@ -697,19 +706,19 @@
                     <i class="fa fa-heart"></i>
                     little_sun
                 </p>
-                <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+                
                 <p class="is-size-7">
                     <span>
                         <span>92.9k</span> Words
                     </span>
-                    <span id="busuanzi_container_site_pv" style="display:none">
+                    
+                    <span title="busuanzi 历史累计 + Cloudflare Web Analytics（同步至 2026-12-05）">
                     <span class="division">|</span>
-                    <span id="busuanzi_value_site_pv"></span> Views
-                    </span>
-                    <span id="busuanzi_container_site_uv" style="display:none">
+                    <span>39,063</span> Views
                     <span class="division">|</span>
-                    <span id="busuanzi_value_site_uv"></span> Visitors
+                    <span>32,031</span> Visitors
                     </span>
+                    
                 </p>
                 <p class="is-size-7">
                     Powered by little_sun
@@ -721,9 +730,11 @@
         </div>
     </div>
 </footer>
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/min/moment-with-locales.min.js"></script>
-<script>moment.locale("zh-CN");</script>
+    
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/moment@2.30.1/min/moment.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/moment@2.30.1/locale/zh-cn.js" defer></script>
+<script>window.MOMENT_LOCALE = "zh-cn";</script>
 
 
     
@@ -734,11 +745,17 @@
 
     
     
-    
-    <script src="https://cdn.jsdelivr.net/npm/lightgallery@1.6.8/dist/js/lightgallery.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/justifiedGallery@3.7.0/dist/js/jquery.justifiedGallery.min.js" defer></script>
-    <script src="/js/gallery.js" defer></script>
-    
+
+<script>
+    window.GALLERY_ASSETS = {
+        css: ['https://cdn.jsdelivr.net/npm/lightgallery@1.6.8/dist/css/lightgallery.min.css',
+              'https://cdn.jsdelivr.net/npm/justifiedGallery@3.7.0/dist/css/justifiedGallery.min.css'],
+        js: ['https://cdn.jsdelivr.net/npm/lightgallery@1.6.8/dist/js/lightgallery.min.js',
+             'https://cdn.jsdelivr.net/npm/justifiedGallery@3.7.0/dist/js/jquery.justifiedGallery.min.js']
+    };
+</script>
+<script src="/js/gallery.js" defer></script>
+
 
     
     
@@ -763,25 +780,35 @@
 
     
     
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-    tex2jax: {
-        inlineMath: [ ['$','$'], ["\\(","\\)"]  ],
-        processEscapes: true,
-        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+    },
+    options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        renderActions: {
+            // kramed emits <script type="math/tex"> (the MathJax 2 format);
+            // hand those to MathJax 3 as documented in its v2 upgrade guide.
+            findScript: [10, function (doc) {
+                document.querySelectorAll('script[type^="math/tex"]').forEach(function (node) {
+                    var display = !!node.type.match(/; *mode=display/);
+                    var math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display);
+                    var text = document.createTextNode('');
+                    node.parentNode.replaceChild(text, node);
+                    math.start = { node: text, delim: '', n: 0 };
+                    math.end = { node: text, delim: '', n: 0 };
+                    doc.math.push(math);
+                });
+            }, '']
+        }
     }
-});
-
-MathJax.Hub.Queue(function() {
-    var all = MathJax.Hub.getAllJax(), i;
-    for(i=0; i < all.length; i += 1) {
-        all[i].SourceElement().parentNode.className += ' has-jax';
-    }
-});
-
+};
 </script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 
-<script async src="//cdn.bootcss.com/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 
     
     
@@ -807,8 +834,9 @@ MathJax.Hub.Queue(function() {
 
 <script src="/js/main.js" defer></script>
 
+
     
-    <div class="searchbox ins-search">
+    <div class="searchbox ins-search pagefind-search">
     <div class="searchbox-container ins-search-container">
         <div class="searchbox-input-wrapper">
             <input type="text" class="searchbox-input ins-search-input" placeholder="想要查找什么...">
@@ -820,23 +848,20 @@ MathJax.Hub.Queue(function() {
     </div>
 </div>
 <script>
-    (function (window) {
-        var INSIGHT_CONFIG = {
-            TRANSLATION: {
-                POSTS: '文章',
-                PAGES: '页面',
-                CATEGORIES: '分类',
-                TAGS: '标签',
-                UNTITLED: '(无标题)',
-            },
-            CONTENT_URL: '/content.json',
-        };
-        window.INSIGHT_CONFIG = INSIGHT_CONFIG;
-    })(window);
+    window.PAGEFIND_CONFIG = {
+        BUNDLE_URL: '/pagefind/pagefind.js',
+        TRANSLATION: {
+            POSTS: '文章',
+            UNTITLED: '(无标题)',
+            EMPTY: '没有找到相关内容',
+            ERROR: '搜索暂时不可用'
+        }
+    };
 </script>
-<script src="/js/insight.js" defer></script>
+<script src="/js/pagefind-search.js" defer></script>
 <link rel="stylesheet" href="/css/search.css">
 <link rel="stylesheet" href="/css/insight.css">
+
     
 </body>
 </html>

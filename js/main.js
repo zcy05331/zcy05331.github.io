@@ -10,6 +10,7 @@
     });
 
     if (typeof(moment) === 'function') {
+        if (window.MOMENT_LOCALE) moment.locale(window.MOMENT_LOCALE);
         $('.article-meta time').each(function () {
             $(this).text(moment($(this).attr('datetime')).fromNow());
         });
