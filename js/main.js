@@ -42,5 +42,30 @@
         $toc.on('click', toggleToc);
         $mask.on('click', toggleToc);
         $('.navbar-main .catalogue').on('click', toggleToc);
+
+        // Below 1000px the sidebar is hidden, so the TOC moves to <body> and
+        // opens as an overlay from a floating button.
+        var $button = $('<a id="toc-button" href="javascript:;" title="目录"><i class="fas fa-list-ul"></i></a>');
+        $('body').append($button);
+        $button.on('click', toggleToc);
+
+        var $tocHome = $('<span id="toc-home" hidden></span>');
+        $toc.before($tocHome);
+        var mobile = window.matchMedia('(max-width: 1000px)');
+        function placeToc() {
+            $toc.removeClass('is-active');
+            $mask.removeClass('is-active');
+            if (mobile.matches) {
+                $('body').append($toc);
+            } else {
+                $tocHome.after($toc);
+            }
+        }
+        placeToc();
+        if (mobile.addEventListener) {
+            mobile.addEventListener('change', placeToc);
+        } else {
+            mobile.addListener(placeToc);
+        }
     }
 })(jQuery);
